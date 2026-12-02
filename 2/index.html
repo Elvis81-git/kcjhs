@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周嘉茂｜選手時效成績</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="video" data-video-id="2">
+  <main class="page-shell page-shell--player">
+    <nav class="topbar" aria-label="分頁導覽">
+      <a class="back-btn" href="../index.html">← 返回首頁</a>
+      <div class="tab-strip" aria-label="切換影片分頁">
+        <a class="pill-link" href="../1/index.html" title="01 潘璟毅">潘璟毅</a>
+        <a class="pill-link is-active" href="../2/index.html" title="02 周嘉茂" aria-current="page">周嘉茂</a>
+        <a class="pill-link" href="../3/index.html" title="03 黃詠雯">黃詠雯</a>
+        <a class="pill-link" href="../4/index.html" title="04 徐宇正">徐宇正</a>
+        <a class="pill-link" href="../5/index.html" title="05 侯揚靖">侯揚靖</a>
+        <a class="pill-link" href="../6/index.html" title="06 賴亭汝">賴亭汝</a>
+        <a class="pill-link" href="../7/index.html" title="07 潘和奕">潘和奕</a>
+        <a class="pill-link" href="../8/index.html" title="08 林耘生">林耘生</a>
+        <a class="pill-link" href="../9/index.html" title="09 高乃依">高乃依</a>
+        <a class="pill-link" href="../10/index.html" title="10 潘彤羽">潘彤羽</a>
+      </div>
+    </nav>
+
+    <section class="player-card">
+      <header class="player-head">
+        <div class="player-head__left">
+          <span class="player-index">02 / 10</span>
+          <h1 class="player-title" id="video-title">周嘉茂</h1>
+        </div>
+        <p class="player-note" id="video-note">約 10 秒</p>
+      </header>
+
+      <div class="video-stage">
+        <video id="main-video" controls playsinline preload="auto">
+          <source src="./2.mp4" type="video/mp4">
+          <source src="./video.mp4" type="video/mp4">
+          您的瀏覽器不支援 HTML5 影片播放。
+        </video>
+      </div>
+
+      <div class="player-controls">
+        <div class="control-group">
+          <button type="button" class="ctrl-btn" id="btn-replay">↺ 重新播放</button>
+          <button type="button" class="ctrl-btn is-active" id="btn-loop" aria-pressed="true">循環播放：開</button>
+        </div>
+        <div class="control-group" aria-label="播放速度">
+          <span class="speed-label">速度</span>
+          <button type="button" class="ctrl-btn" data-speed="0.5">0.5x</button>
+          <button type="button" class="ctrl-btn" data-speed="0.75">0.75x</button>
+          <button type="button" class="ctrl-btn is-active" data-speed="1">1x</button>
+          <button type="button" class="ctrl-btn" data-speed="1.25">1.25x</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下部切換">
+      <a class="pager-link" href="../1/index.html">
+        <span class="pager-link__hint">← 上一部</span>
+        <span class="pager-link__name" id="prev-video-name">潘璟毅</span>
+      </a>
+      <a class="pager-link pager-link--next" href="../3/index.html">
+        <span class="pager-link__hint">下一部 →</span>
+        <span class="pager-link__name" id="next-video-name">黃詠雯</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/videos.js"></script>
+  <script src="../assets/player.js"></script>
+</body>
+</html>
