@@ -113,6 +113,52 @@
           });
         });
       });
+
+      // 開啟分頁自動播放（優先有聲播放；若瀏覽器阻擋則自動靜音播放並顯示開啟聲音按鈕）
+      function showUnmuteHint() {
+        var stage = video.parentElement;
+        if (!stage || document.getElementById("unmute-hint")) return;
+        var hint = document.createElement("button");
+        hint.type = "button";
+        hint.id = "unmute-hint";
+        hint.className = "unmute-hint";
+        hint.textContent = "🔊 點擊開啟聲音";
+        hint.addEventListener("click", function () {
+          video.muted = false;
+          if (video.volume === 0) video.volume = 1;
+          var p = video.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+          hint.remove();
+        });
+        stage.appendChild(hint);
+      }
+
+      video.addEventListener("volumechange", function () {
+        if (!video.muted && video.volume > 0) {
+          var hint = document.getElementById("unmute-hint");
+          if (hint) hint.remove();
+        }
+      });
+
+      function tryAutoplay() {
+        video.playsInline = true;
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {
+            video.muted = true;
+            var mutedPromise = video.play();
+            if (mutedPromise && typeof mutedPromise.then === "function") {
+              mutedPromise.then(function () {
+                showUnmuteHint();
+              }).catch(function () {});
+            } else {
+              showUnmuteHint();
+            }
+          });
+        }
+      }
+
+      tryAutoplay();
     }
   }
 })();

@@ -71,6 +71,39 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.site-logo {
+  width: clamp(54px, 7vw, 72px);
+  height: clamp(54px, 7vw, 72px);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  background: #fff;
+}
+
+.back-btn__logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #fff;
+}
+
 .site-header__top {
   display: flex;
   flex-wrap: wrap;
@@ -401,6 +434,29 @@ button {
   display: block;
   object-fit: contain;
   background: #000;
+}
+
+.unmute-hint {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(9, 13, 22, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  color: #f8fafc;
+  font-size: 0.86rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.unmute-hint:hover {
+  background: var(--accent);
+  color: #06131f;
+  transform: translateY(-1px);
 }
 
 /* Player Utility Bar */
